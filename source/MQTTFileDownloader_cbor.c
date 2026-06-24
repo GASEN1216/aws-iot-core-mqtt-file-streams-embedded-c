@@ -114,7 +114,12 @@ bool CBOR_Decode_GetStreamResponseMessage( const uint8_t * messageBuffer,
 
     if( CborNoError == cborResult )
     {
-        cborResult = cbor_value_get_int( &value, ( int32_t * ) fileId );
+        int tmpInt;
+        cborResult = cbor_value_get_int( &value, &tmpInt );
+        if( CborNoError == cborResult )
+        {
+            *fileId = ( int32_t ) tmpInt;
+        }
     }
 
     /* Find the block ID. */
@@ -132,7 +137,12 @@ bool CBOR_Decode_GetStreamResponseMessage( const uint8_t * messageBuffer,
 
     if( CborNoError == cborResult )
     {
-        cborResult = cbor_value_get_int( &value, ( int32_t * ) blockId );
+        int tmpInt;
+        cborResult = cbor_value_get_int( &value, &tmpInt );
+        if( CborNoError == cborResult )
+        {
+            *blockId = ( int32_t ) tmpInt;
+        }
     }
 
     /* Find the block size. */
@@ -150,7 +160,12 @@ bool CBOR_Decode_GetStreamResponseMessage( const uint8_t * messageBuffer,
 
     if( CborNoError == cborResult )
     {
-        cborResult = cbor_value_get_int( &value, ( int32_t * ) blockSize );
+        int tmpInt;
+        cborResult = cbor_value_get_int( &value, &tmpInt );
+        if( CborNoError == cborResult )
+        {
+            *blockSize = ( int32_t ) tmpInt;
+        }
     }
 
     /* Find the payload bytes. */
